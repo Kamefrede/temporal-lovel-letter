@@ -1,0 +1,10 @@
+services:
+  temporal:
+    container_name: temporal-for-fun-and-profit-temporal
+    image: temporalio/admin-tools:1.27.2-tctl-1.18.2-cli-1.3
+    entrypoint: ["/docker-entrypoint-initdb.d/setup.sh"]
+    ports:
+      - 7235:7233
+      - 8235:8233
+    volumes:
+      - ./.docker/temporal/init.d:/docker-entrypoint-initdb.d
