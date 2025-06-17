@@ -1,47 +1,62 @@
-# Svelte + TS + Vite
+# Why I Love Temporal.io And Maybe You Should Too
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+An interactive presentation built with Svelte and [Reveal.js](https://revealjs.com/). The talk covers real-world lessons from adopting [Temporal.io](https://temporal.io) at Uphold.
 
-## Recommended IDE Setup
+Besides the presentation code, this repo also includes some functional demos.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## Getting Started
 
-## Need an official Svelte framework?
+### Prerequisites
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+- Node.js (version 18 or higher)
+- Go (version 1.21 or higher)
+- Docker and Docker Compose
+- Yarn
 
-## Technical considerations
+### Running the Presentation
 
-**Why use this over SvelteKit?**
+1. **Install dependencies**:
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+   ```bash
+   yarn install
+   ```
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+2. **Start Docker services** (Temporal dev server and UI proxy):
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+   ```bash
+   yarn deps:up
+   ```
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+3. **Start the Temporal worker** (in a separate terminal):
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
+   ```bash
+   yarn demo:worker
+   ```
 
-**Why include `.vscode/extensions.json`?**
+4. **Seed demo workflows** (in another terminal):
 
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
+   ```bash
+   yarn demo:seed
+   ```
 
-**Why enable `allowJs` in the TS template?**
+5. **Start the development server** (in another terminal):
 
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
+   ```bash
+   yarn dev
+   ```
 
-**Why is HMR not preserving my local component state?**
+6. Open your browser and navigate to the URL shown in the terminal (typically `http://localhost:5173`)
 
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
+The presentation will be available as an interactive slideshow. The Temporal UI is accessible at `http://localhost:8080` and is embedded in some slides to show workflows in action.
 
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
+## Project Structure
 
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```
+src/                  # Svelte presentation source
+  slides/             # Reusable slide components (splash, list, image, etc.)
+  Presentation.svelte # Main slide deck with all content
+demos/                # Go-based Temporal demo code
+  worker/             # Temporal worker entry point
+  seed/               # Seeds demo workflows for live slides
+  workflows/          # Workflow source files displayed in slides
 ```

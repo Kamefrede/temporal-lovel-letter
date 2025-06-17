@@ -7,26 +7,35 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.vite.json",
+    "deps:up": "docker compose up -d",
+    "demo:worker": "cd demos && go run ./worker",
+    "demo:seed": "cd demos && go run ./seed",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^5.0.3",
-    "@tsconfig/svelte": "^5.0.4",
-    "@types/reveal.js": "^5.2.0",
-    "svelte": "^5.28.1",
-    "svelte-check": "^4.1.6",
-    "typescript": "~5.8.3",
-    "vite": "^6.3.5"
+    "@eslint/js": "^9.39.2",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@tsconfig/svelte": "^5.0.8",
+    "@typescript-eslint/parser": "^8.58.1",
+    "eslint": "^9.39.2",
+    "eslint-config-uphold": "^6.12.0",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-svelte": "^3.17.0",
+    "eslint-plugin-temporal": "^0.1.0",
+    "prettier": "^3.8.2",
+    "svelte": "^5.55.3",
+    "svelte-check": "^4.4.6",
+    "svelte-eslint-parser": "^1.6.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.1",
+    "vite": "^8.0.8"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.8",
-    "@temporalio/activity": "^1.11.8",
-    "@temporalio/client": "^1.11.8",
-    "@temporalio/common": "^1.11.8",
-    "@temporalio/worker": "^1.11.8",
-    "@temporalio/workflow": "^1.11.8",
-    "reveal.js": "^5.2.1",
-    "tailwindcss": "^4.1.8",
-    "tsx": "^4.20.2"
+    "@tailwindcss/vite": "^4.2.2",
+    "reveal.js": "^6.0.1",
+    "tailwindcss": "^4.2.2"
   }
 }

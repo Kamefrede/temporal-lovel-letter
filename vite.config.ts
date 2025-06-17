@@ -14,4 +14,7 @@ const fullReloadAlways: PluginOption = {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [svelte(), tailwindcss(), fullReloadAlways],
+  optimizeDeps: {
+    exclude: ['reveal.js']
+  }
 })
